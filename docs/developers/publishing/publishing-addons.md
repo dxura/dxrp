@@ -86,6 +86,7 @@ Check all of the following:
 - the code compiles and addon services are discovered once;
 - every prefab and secondary reference resolves;
 - UI and localization assets load on a clean client;
+- scripts execute their actual paths on the host and client, not just compile successfully;
 - host-authoritative behavior rejects unauthorized client requests;
 - config JSON merges into the expected typed defaults;
 - declared permissions appear in rank management;

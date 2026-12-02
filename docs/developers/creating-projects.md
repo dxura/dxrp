@@ -17,12 +17,10 @@ You normally create the s&box project first, then create the portal addon when y
 | --- | --- | --- |
 | DXRP itself | The checked-out `game/rp.sbproj` | The DXRP game project, with its code, scenes, UI, and assets |
 | A reusable DXRP asset feature | An **Addon Project** targeted at `dxura.rp` | Assets published individually and referenced by a DXRP game mode |
-| A runtime addon with code | A code-capable project targeted at `dxura.rp` | A published s&box package with code |
+| A runtime addon with code | An addon project targeted at `dxura.rp` | A package containing [Breen scripts](/docs/developers/breen-scripts) |
 | A standalone map or asset package | The appropriate s&box asset/project template | A package that can be referenced by a map or registered in the DXRP portal |
 
 The s&box editor’s project wizard and current documentation are the source of truth for which templates are available in your installed build. If the wizard offers **Target Game**, choose DXRP (`dxura.rp`) for a package intended to run inside DXRP.
-
-Project capabilities are editor-version dependent. The official Addon Project guide describes Addon Projects as asset-focused and says they are published from the Asset Browser; newer targeted-addon work can also expose code-targeting features. If your installed wizard does not allow the code layout you need, use the project type it provides for the target game, and confirm the publish manifest before building the DXRP portal revision. DXRP only delivers addons as s&box packages.
 
 An Addon Project is not the same as a DXRP portal addon. The former describes an s&box package; the latter is the delivery and configuration record used by DXRP networks.
 
@@ -90,7 +88,7 @@ The `ParentPackage` or target-game setting describes the package the addon is bu
 1. Install the current s&box editor and restart it after installing an update.
 2. Create or open the project from its `.sbproj` file.
 3. Set the target game/parent package before writing DXRP-specific code.
-4. Put source-controlled code and assets in `Code/` and `Assets/`, and describe the addon in a `.dxaddon` definition (see [Creating an Addon](/docs/developers/creating-addons#the-addon-definition-dxaddon)).
+4. Put runtime scripts in `Assets/scripts/` and describe the addon in a [`.dxaddon` definition](/docs/developers/creating-addons#the-addon-definition-dxaddon).
 5. Keep generated folders such as `.sbox/`, `bin/`, and `obj/` out of source control.
 6. Run DXRP locally with your project loaded (see [below](#run-dxrp-from-your-project)) and fix compile, asset, prefab, and network errors before publishing.
 7. Publish the package and a test revision only after checking the exact paths used by your content entries.

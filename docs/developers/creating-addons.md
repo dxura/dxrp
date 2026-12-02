@@ -85,6 +85,8 @@ Assets/addons/myorg/city-jobs/
 
 Content references are paths as they exist inside the published package, e.g. `addons/myorg/city-jobs/entities/city-sign/city-sign.prefab`.
 
+Keep `.csx` files under `Assets/scripts/`, outside the addon-specific folder above. See [Breen Scripts](/docs/developers/breen-scripts) for a complete layout.
+
 ### The addon definition (`.dxaddon`)
 
 Describe the addon in a **DXRP Addon** resource (`.dxaddon`, class `Dxura.RP.Game.Addons.AddonDefinition`). Create one from the Asset Browser and edit it in the inspector. It is the single source of truth for the addon's definition:
@@ -112,7 +114,7 @@ The official brewing addon (`addons/official/brewing/brewing.dxaddon`) is a comp
 
 ## Step 4: add an entry point only when you need one
 
-An addon that only provides prefab components does not need a global bootstrap class. For background behaviour, state, event subscriptions, or a scene-wide integration, use an `[AddonService]` component:
+An addon that only provides prefab components does not need a global bootstrap class. For background behaviour, state, event subscriptions, or a scene-wide integration, use an `[AddonService]` component. This is a C# illustration of the DXRP API, not a drop-in Breen script:
 
 ```csharp
 using Dxura.RP.Game.Addons;
@@ -196,7 +198,7 @@ You do not need to publish and restart a dedicated server for every change. With
 1. In the Asset Browser, open `scenes/game.scene` from the `dxura.rp` package, not your project's own scene.
 2. Press **Play**.
 
-DXRP boots as a local host: the map loads, your code is compiled in, and your `[AddonService]` components attach and run. Saving a source file hot-reloads it.
+DXRP boots as a local host: the map loads and locally available code and scripts can run. Saving a source file can hot-reload it. Local availability does not prove that the published package includes the runtime code.
 
 Pressing Play without opening that scene first starts your project's `StartupScene`, which for a new project is the empty `scenes/minimal.scene` template, so nothing from DXRP runs. See [Creating a Project](/docs/developers/creating-projects#run-dxrp-from-your-project).
 

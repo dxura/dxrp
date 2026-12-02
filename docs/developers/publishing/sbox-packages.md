@@ -30,7 +30,7 @@ An addon without an S&box Identifier mounts nothing. That is only useful when it
 ## Create the s&box project
 
 1. Open the s&box editor and choose **New Project**.
-2. Select an **Addon Project** for asset content, or the code-capable project type provided by your installed editor for a runtime package.
+2. Select an **Addon Project** for assets or [Breen scripts](/docs/developers/breen-scripts).
 3. Set the target game to DXRP (`dxura.rp`) when the wizard offers that option.
 4. Choose an organization you control and a stable package identifier.
 5. Create the project outside the DXRP `game/` checkout unless you are intentionally working on the core game.
@@ -51,8 +51,6 @@ The exact labels can change with the s&box editor, but the publishing sequence i
 6. Add a useful title, description, source/license information, and changelog.
 7. Publish a new revision.
 8. Set the package’s release/visibility state according to who should be able to fetch it.
-
-For a package that contains code, confirm that the project targets the intended parent game and that the published revision contains the code path. Code-capable addon projects depend on the installed s&box editor version, so trust the publish manifest rather than the folder name alone. Test from a clean project or server; editor-local source is not proof that the cloud package contains it.
 
 See the official [s&box project types](https://sbox.game/dev/doc/getting-started/project-types/), [map publishing guide](https://sbox.game/learn/facepunch/map-publish), and [ProjectPublisher API reference](https://sbox.game/api/Editor.ProjectPublisher) for editor-version-specific publishing details.
 
@@ -124,3 +122,7 @@ Check the server log for the exact identity, confirm the package is released/vis
 ### The package mounts but content is missing
 
 Mounting does not select content. Confirm that the DXRP revision contains the content entry, the game mode includes it, the primary reference matches the packaged path, and the server was synced after saving the game mode.
+
+### The package mounts but its code does not run
+
+Check the mounted version in the server log. If it contains the expected `.csx` files, trigger the action that fails and look for a [Breen runtime error](/docs/developers/breen-scripts#troubleshooting) on the host or client.
