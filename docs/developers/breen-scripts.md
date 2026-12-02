@@ -35,7 +35,7 @@ DXRP's C# tutorials show which game APIs to call. When adapting an example, star
 
 For a scripted UI, build the panel in code with `PanelComponent` and put its `.csx.scss` stylesheet beside the script. A listen host is both a server and a player: if you create the panel only when `!Networking.IsHost`, remote clients can see it but the host cannot.
 
-If you're migrating [Store data](/docs/developers/systems/persistence), keep the existing keys and test that the script can read a record written by the old version. For example, the Advent Calendar port kept its JSON format but used a Store write without an expiry because the `DateTimeOffset` argument was unavailable. That changed how long new records were kept, even though old records still loaded.
+If you're migrating [Store data](/docs/developers/systems/persistence), keep the existing keys and test that the script can read a record written by the old version. For example, an addon can kept its JSON format but used a Store write without an expiry because the `DateTimeOffset` argument was unavailable. That changed how long new records were kept, even though old records still loaded.
 
 ## Test before release
 
