@@ -130,7 +130,7 @@ Open the phone and confirm:
 - collapsing and reopening the phone keeps it; and
 - unmapping the content, or turning off **Installed by default**, removes it.
 
-Publish it as an s&box package and set the addon's S&box Identifier so the addon mounts on the active game mode.
+Publish it to the Steam Workshop and configure the server to load it; attach the DXRP addon to the active game mode.
 
 ## 7. Show a badge
 

@@ -1,128 +1,77 @@
 ---
-title: s&box Packages
-description: Create, publish, version, and mount an s&box package from a DXRP game mode.
+title: s&box Packages and Workshop
+description: Publish a Workshop addon and configure a dedicated server to load it.
 order: 3
 ---
 
-An s&box package is a cloud-published revision of an s&box project or asset. It is the only way DXRP delivers addon code and assets: a game mode mounts an addon’s package at runtime when the addon has an S&box Identifier.
+Since s&box **26.12.01**, addon projects can be published to the Steam Workshop and loaded by a dedicated server at startup. This workflow does not require the DXRP addon's **S&box Identifier**.
 
-This is different from a DXRP revision. A DXRP revision stores portal metadata, content entries, permissions, configuration, and suggestions. An s&box package stores the project/package files delivered by s&box.
-
-## The identities involved
-
-Keep these values separate:
-
-| Value | Example | Owned by | Used for |
-| --- | --- | --- | --- |
-| s&box package identity | `myorg.city-jobs` | s&box | Fetching and mounting the package |
-| s&box package revision | `myorg.city-jobs#312160` | s&box | Pinning an exact s&box version |
-| DXRP addon identifier | `city-jobs` | DXRP network | Stable portal and code namespace |
-| DXRP revision | `Revision 4` | DXRP | Versioning metadata, content, permissions, suggestions, and the version pin |
-
-The s&box identity is entered on the DXRP addon’s **S&box Identifier** field as `organization.package`, without `https://sbox.game/` and without `/version/...`.
-
-## When a package is mounted
-
-A game mode mounts the addon’s package if, and only if, the addon has an S&box Identifier. Every server using the game mode must be able to reach the s&box package service.
-
-An addon without an S&box Identifier mounts nothing. That is only useful when it contributes content mappings and config for content already shipped with DXRP.
+The Workshop item delivers the addon files. A separate DXRP addon and revision describe content, permissions, configuration and suggestions for a game mode. Attaching the DXRP revision does not install the Workshop item.
 
 ## Create the s&box project
 
 1. Open the s&box editor and choose **New Project**.
 2. Select an **Addon Project** for assets or [Breen scripts](/docs/developers/breen-scripts).
-3. Set the target game to DXRP (`dxura.rp`) when the wizard offers that option.
-4. Choose an organization you control and a stable package identifier.
-5. Create the project outside the DXRP `game/` checkout unless you are intentionally working on the core game.
-6. Add the code, prefabs, scenes, and other assets under source control.
-7. Run the project locally and test a clean editor/session before publishing.
+3. Set the target game to DXRP (`dxura.rp`) when creating the project or in **Project Settings**. Restart the editor if you change the target later.
+4. Choose a project name and location. Create it outside the DXRP `game/` checkout unless you are working on the core game.
+5. Add your scripts, prefabs, scenes and other assets under source control.
+6. Run the project locally and test a clean editor session before publishing. See [Creating a Project](/docs/developers/creating-projects#run-dxrp-from-your-project).
 
-The `.sbproj` file describes the s&box project. It is not uploaded to DXRP and it is not the portal addon record. In an asset-focused Addon Project, publish the individual asset from the Asset Browser; do not expect the Addon Project folder itself to become a single published package.
+The `.sbproj` describes the s&box project; it is not the DXRP portal addon record. Addon Projects ship gameplay scripts as `.csx`, not compiled C# assemblies. See [Breen Scripts](/docs/developers/breen-scripts).
 
-## Publish the package
+## Publish the addon
 
-The exact labels can change with the s&box editor, but the publishing sequence is:
+The exact labels can change with the s&box editor:
 
-1. Open the project or select its publishable asset in the Asset Browser.
-2. Enable publishing if the project or asset is not already configured for it.
-3. Choose the organization and package ident. The ident cannot be changed later.
-4. Review the publish manifest. Include the files the package needs and resolve missing references.
-5. Upload the files and wait for compilation/processing to finish.
-6. Add a useful title, description, source/license information, and changelog.
-7. Publish a new revision.
-8. Set the package’s release/visibility state according to who should be able to fetch it.
+1. Open the project and choose **Publish...** from the project menu in the editor title bar.
+2. In the Workshop Publisher, choose **Create new item** for the first upload or select the existing Workshop item to update it.
+3. Set the icon, title, visibility and any applicable addon types. Add a useful changelog for the upload.
+4. Review the published content and ensure the scripts, assets and references the addon needs are included, including assets loaded by path.
+5. Select **Create item** or **Upload update** and wait for the upload to finish. Open the Workshop page from the publisher and check its details and visibility.
 
-See the official [s&box project types](https://sbox.game/dev/doc/getting-started/project-types/), [map publishing guide](https://sbox.game/learn/facepunch/map-publish), and [ProjectPublisher API reference](https://sbox.game/api/Editor.ProjectPublisher) for editor-version-specific publishing details.
+An Addon Project is published as a whole to the Workshop. Publishing an individual asset from the Asset Browser is a separate workflow. See the official [Addon Project guide](https://sbox.game/dev/doc/getting-started/project-types/addon-project), [publishing documentation](https://sbox.game/dev/doc/getting-started/publishing), [map publishing guide](https://sbox.game/learn/facepunch/map-publish), and [ProjectPublisher API reference](https://sbox.game/api/Editor.ProjectPublisher).
 
-## Find the package identity and version
+Import the addon's `.dxaddon` definition into the DXRP portal, create and test a revision, and attach it to the game mode. See [Publishing Revisions](/docs/developers/publishing/publishing-addons).
 
-The package page normally shows an address like:
+## Configure a dedicated server
 
-```
-https://sbox.game/myorg/city-jobs
+Find each Workshop item ID in its Steam URL:
+
+```text
+https://steamcommunity.com/sharedfiles/filedetails/?id={ID}
 ```
 
-Use `myorg.city-jobs` as the DXRP **S&box Identifier**.
+Collection URLs use the same format. Choose one of these server configuration methods:
 
-To pin a version, open the package’s **Versions** page. If the URL ends in:
+### Workshop collection
 
-```
-/version/312160
-```
+Pass the collection ID on the server command line:
 
-enter `312160` in the DXRP revision’s **S&box Version** field. DXRP combines the two values at runtime as:
-
-```
-myorg.city-jobs#312160
+```text
++host_workshop_collection 3842887665
 ```
 
-Leave the version blank when the game mode should fetch the package’s current version. Pin a version for production when reproducibility matters, and update the pin deliberately after testing a new package revision.
+Add or remove items by editing the collection on Steam.
 
-## Connect the package to DXRP
+### Workshop configuration file
 
-### 1. Set the addon identity
+Alternatively, list item IDs in `config/workshop.json`:
 
-Open the portal addon under **More → Addons → Edit Details** and enter the s&box `organization.package` identity. Save it before creating the revision.
+```json
+[
+    3840940270,
+    3828570091
+]
+```
 
-### 2. Create the DXRP revision
+s&box installs new items and updates automatically when the server starts. Restart the server to pick up changes, and check its logs if an item fails to load. After loading, select the DXRP revision and required content in the game mode, save it and sync the server.
 
-On the addon page, select **Import Definition** and pick the package’s `.dxaddon` to fill the content entries, config, permissions and suggestions the package provides. Then open **New Revision**, set the optional **S&box Version**, and write a changelog. The portal metadata is what lets a game mode expose a prefab or system to operators; mounting the package alone does not add content to a game mode.
+For details, see the official [Workshop for Dedicated Servers](https://sbox.game/dev/doc/networking/dedicated-servers/server-workshop).
 
-### 3. Publish and attach it
+## Legacy package mounting
 
-After the revision is tested and published:
-
-1. Open **Game Modes** and edit the target game mode.
-2. Add the owned or licensed addon.
-3. Select the tested DXRP revision, and apply any suggestions you want.
-4. Select the content entries the game mode should expose and add any configuration overrides.
-5. Save the game mode and sync the affected servers.
-
-At startup DXRP fetches the selected `organization.package` (or its `#version` form), mounts it once for that game-mode addon, and then continues addon discovery. A package fetch/mount failure is logged and the package’s content will not work; check the server log for the package identity.
-
-## Safe versioning
-
-- Treat the s&box package identity as permanent.
-- Treat a package version and a DXRP revision as independent numbers; record both in your changelog.
-- Pin production to a tested package version when a package update could change code or assets.
-- Keep DXRP content IDs, permission IDs, prefab paths, and config keys stable across revisions.
-- Publish a new s&box revision and a new DXRP revision for a breaking change; do not rely on “latest” to make the change reversible.
-- Test an upgrade from the previous package and a clean install with the new package.
+DXRP still supports its older runtime package path. If an addon has an **S&box Identifier**, the game fetches and mounts that `organization.package`; an optional revision **S&box Version** selects `organization.package#version`. This field and version pin do not configure or pin a Steam Workshop item.
 
 ## Troubleshooting
 
-### The package field says it cannot be mounted
-
-The addon has no S&box Identifier, or the value is not `organization.package`. Set it under **Edit Details**, save, and reopen the revision.
-
-### The package fetch fails
-
-Check the server log for the exact identity, confirm the package is released/visible to the server, and test the unpinned identity first. If the unpinned package works but the pinned form does not, the version number is wrong or unavailable.
-
-### The package mounts but content is missing
-
-Mounting does not select content. Confirm that the DXRP revision contains the content entry, the game mode includes it, the primary reference matches the packaged path, and the server was synced after saving the game mode.
-
-### The package mounts but its code does not run
-
-Check the mounted version in the server log. If it contains the expected `.csx` files, trigger the action that fails and look for a [Breen runtime error](/docs/developers/breen-scripts#troubleshooting) on the host or client.
+If content is missing, verify that the server loaded the Workshop item, the selected DXRP revision contains the content, the game mode includes it, and references match the published assets. If scripts do not run, check the server logs and the published files; see [Breen troubleshooting](/docs/developers/breen-scripts#troubleshooting).

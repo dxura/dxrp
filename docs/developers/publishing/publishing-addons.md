@@ -6,7 +6,7 @@ order: 1
 
 A DXRP revision is an immutable, versioned snapshot of an addon’s portal metadata. It can contain:
 
-- an optional s&box package version pin;
+- an optional version pin for the legacy package path;
 - addon-wide base configuration;
 - content entries and their defaults;
 - custom permission declarations;
@@ -19,8 +19,8 @@ Publishing a revision does not automatically update every game mode. Game modes 
 
 Finish these decisions first:
 
-1. Publish your code and assets as an [s&box package](/docs/developers/publishing/sbox-packages). DXRP delivers addons only as s&box packages.
-2. Set **S&box Identifier** under **Edit Details** to `organization.package`.
+1. Publish your addon to the [Steam Workshop](/docs/developers/publishing/sbox-packages).
+2. Configure the test server to load the Workshop item; an **S&box Identifier** is not required for this workflow.
 3. Build and test the local s&box project, including its `.dxaddon` definition.
 4. Check that content references are relative to the package root.
 5. Decide which config keys and permissions are public integration points.
@@ -38,7 +38,7 @@ The revision dialog asks for:
 | Field | What it controls |
 | --- | --- |
 | **Changelog** | What operators need to know about this revision |
-| **S&box Version** | Optional version pin for the addon’s s&box package |
+| **S&box Version** | Optional pin for the legacy identifier-based package path; not a Workshop version pin |
 
 The rest of the revision is taken from the addon page’s tabs at the moment you save:
 
@@ -65,7 +65,7 @@ The [Content Entries](/docs/developers/publishing/content-entries), [Configurati
 
 ## Delivery
 
-A game mode mounts the addon’s s&box package if, and only if, the addon has an **S&box Identifier**. The identity and optional S&box Version are mounted as `organization.package#version` at runtime. An addon without an identifier only contributes content mappings and config, for example content already shipped in the DXRP game.
+Since s&box 26.12.01, the server can load an addon from the Steam Workshop at startup without an S&box Identifier. Configure the Workshop item separately from the DXRP revision. The legacy package path still mounts at runtime when an identifier is configured; its optional version pin applies only to that path. See [s&box Packages](/docs/developers/publishing/sbox-packages).
 
 ## Test the draft end to end
 
@@ -78,7 +78,7 @@ Create a test game mode or use a private one:
 5. Apply addon-wide and content-level config overrides.
 6. Configure jobs, market items, entities, or fixtures that consume the content.
 7. Save the game mode and sync a test server.
-8. Wait for runtime package mounting during startup/game-mode updates.
+8. Restart the server as needed to load its Workshop items, and verify the addon is present.
 
 Check all of the following:
 
@@ -129,7 +129,7 @@ Only the newest draft is editable; historical published revisions remain availab
 ## Release checklist
 
 - [ ] The addon identifier and s&box package identity are correct.
-- [ ] The addon has an S&box Identifier, and the version pin (if any) exists.
+- [ ] The Workshop item is configured on the test server; any legacy package identifier and version pin are valid.
 - [ ] No secrets, tokens, local saves, caches, or unrelated files are included.
 - [ ] The revision was imported from the current `.dxaddon` definition.
 - [ ] Every content reference matches the packaged path exactly.

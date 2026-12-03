@@ -29,7 +29,7 @@ Running server
 | s&box project | `.sbproj`, source files, assets, target game, package identity | Create the DXRP portal record |
 | s&box package | Cloud-delivered package revisions | Define DXRP content mappings or permissions |
 | DXRP addon | Stable portal identifier, listing, licensing, package identity | Load code by itself |
-| DXRP revision | Changelog, s&box version pin, config, content, permissions, suggestions | Automatically attach itself to every game mode |
+| DXRP revision | Changelog, optional legacy package version pin, config, content, permissions, suggestions | Automatically attach itself to every game mode |
 | Game-mode mapping | Selected revision, content, applied suggestions and overrides | Publish an s&box package |
 
 Creating a portal addon without a revision is only creating metadata. Publishing a revision without attaching it to a game mode does not make its content active on a server.
@@ -47,14 +47,7 @@ DXRP addon identifiers must use lowercase letters, numbers, and hyphens, begin w
 
 ## Step 1: understand how the addon is delivered
 
-Addons reach servers only as s&box packages. A game mode mounts an addon if, and only if, the addon has an **S&box Identifier**. The revision's optional **S&box Version** pins which published package version is mounted.
-
-| Addon has | What the server does |
-| --- | --- |
-| An S&box Identifier | Mounts `organization.package`, or `organization.package#version` when the revision pins a version |
-| No S&box Identifier | Mounts nothing. The addon only carries content mappings and config, e.g. content already shipped in the DXRP game |
-
-DXRP does not upload or install code or asset bundles; publish your code and assets as an s&box package.
+Since s&box **26.12.01**, publish your addon to the Steam Workshop and configure the server to load it at startup. An **S&box Identifier** is not required for this workflow. The DXRP portal revision supplies metadata and mappings; attaching it to a game mode does not install Workshop files. See [s&box Packages](/docs/developers/publishing/sbox-packages) for server setup and the older package-mounting path.
 
 ## Step 2: create the portal addon
 
@@ -70,7 +63,7 @@ Enter:
 
 The new addon starts private and free. That is a good state for development. Do not make it public or paid until a clean revision has been tested.
 
-Select **Edit Details** after creation and set **S&box Identifier** to the package identity, such as `myorg.city-jobs`. Do not enter the full URL or a version suffix. See [s&box Packages](/docs/developers/publishing/sbox-packages) for version pinning.
+For a Workshop addon, there is no need to set **S&box Identifier**. Configure the server separately as described in [s&box Packages](/docs/developers/publishing/sbox-packages).
 
 ## Step 3: organise the local project
 
@@ -239,7 +232,7 @@ The editor can see local source that was never published. A clean-install test i
 
 ## Step 8: create and test a revision
 
-Publish your s&box package first. Then open the addon page, select **Import Definition** to bring in your latest `.dxaddon`, and open **New Revision**. Add a changelog and, optionally, an s&box version to pin the published package version. Save the revision as a draft first.
+Publish your s&box package first. Then open the addon page, select **Import Definition** to bring in your latest `.dxaddon`, and open **New Revision**. Add a changelog. Save the revision as a draft first.
 
 Attach the draft to a test game mode. If the revision has suggestions, the portal offers to apply them. Select the content the test game mode should use, apply config overrides, save, and sync the test server. Then follow [Publishing Revisions](/docs/developers/publishing/publishing-addons) for the release checklist.
 
@@ -247,7 +240,7 @@ Attach the draft to a test game mode. If the revision has suggestions, the porta
 
 Your revision changelog and addon About text should state:
 
-- the s&box package identity and whether a version pin is required;
+- the Steam Workshop link and server installation requirements;
 - which suggestions are worth applying and which are optional;
 - which content entries are safe to enable;
 - which config keys are available and their defaults;

@@ -113,7 +113,7 @@ Save the draft. The path must be relative to the asset root and match the packag
 
 Attach the draft addon to a test game mode, add the entity content, configure its health/lifecycle settings, save, and sync the test server.
 
-The game mode mounts the addon’s s&box package because the addon has an S&box Identifier. The entity content will not spawn until the game mode includes the entry, even after the package is loaded. If you gave the entry `Entity` or `Market` suggestions in your `.dxaddon`, applying them when adding the addon includes it for you.
+Configure the server to load the addon from the Steam Workshop. The entity content will not spawn until the game mode includes the entry, even after the package is loaded. If you gave the entry `Entity` or `Market` suggestions in your `.dxaddon`, applying them when adding the addon includes it for you.
 
 Spawn the entity and verify:
 

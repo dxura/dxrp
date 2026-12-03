@@ -84,7 +84,7 @@ Add content to the draft revision:
 
 Both references are relative to the asset-package root. Save the draft, attach it to a test game mode, and include the equipment content.
 
-The game mode mounts the addon’s published s&box package through its S&box Identifier. Loading the addon and adding the equipment to a job or market are separate steps, unless the revision suggests them and the operator applies the suggestions.
+Configure the server to load the published addon from the Steam Workshop. Loading the addon and adding the equipment to a job or market are separate steps, unless the revision suggests them and the operator applies the suggestions.
 
 ## 5. Put it in gameplay
 

@@ -66,7 +66,7 @@ The primary reference must end in `.prefab` and be relative to the published pac
 
 Attach the draft addon to a test game mode and include the `Street Lamp` content entry. An operator can override the label or `Base Config` at this mapping level — that override applies to every placement of this fixture on that game mode, layered on top of `Base Config`.
 
-Save the game mode and sync the test server; the addon’s s&box package is mounted through its S&box Identifier.
+Save the game mode and sync the test server; configure the server to load the addon from the Steam Workshop.
 
 ## 5. Place it with the placement tool
 

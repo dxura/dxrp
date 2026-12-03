@@ -31,13 +31,13 @@ Create a revision to publish content, config, permissions, and suggestions:
 
 1. select **Import Definition** to fill the addon page from the addon’s `.dxaddon` file, or edit the **Content**, **Config**, **Permissions**, and **Suggestions** tabs by hand;
 2. start **New Revision**;
-3. write a changelog and, optionally, pin an **S&box Version**;
+3. write a changelog; the optional **S&box Version** applies only to legacy package mounting;
 4. save a draft while testing; and
 5. publish when the revision is ready for consumers.
 
 Publishing makes that revision live. Removing or changing a published content or permission identifier can break game-mode mappings and existing rank grants.
 
-Addon code and assets are delivered only as s&box packages. A game mode mounts the addon’s package if, and only if, the addon has an **S&box Identifier**: it fetches `organization.package`, or `organization.package#version` when the revision pins a version, at runtime. An addon without an identifier mounts nothing and only contributes content mappings and config.
+Since s&box **26.12.01**, servers can load addons from the Steam Workshop without an **S&box Identifier**. Configure the Workshop item on the server separately: attaching the DXRP addon supplies its revision and mappings but does not install its files. The older identifier-based package mounting path remains available. See [s&box Packages](/docs/developers/publishing/sbox-packages).
 
 A revision can also **suggest** jobs, market items, and entity settings. Game-mode owners choose which to apply; see [Game Modes](/docs/operators/operations/game-modes#suggestions).
 

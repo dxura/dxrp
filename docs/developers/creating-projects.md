@@ -111,7 +111,7 @@ Use this sequence when building a distributable DXRP feature:
 s&box project
     ↓ local test
 s&box package
-    ↓ bind author.package in DXRP
+    ↓ configure the Workshop item on the server
 DXRP portal addon
     ↓ import .dxaddon, create revision
 game-mode addon mapping
@@ -123,7 +123,7 @@ Read [Creating an Addon](/docs/developers/creating-addons) next for the DXRP-spe
 
 ## Common mistakes
 
-- **Creating only a portal addon:** the portal record has no executable code until the addon has an S&box Identifier pointing at a published package.
+- **Creating only a portal addon:** the portal record does not install executable code. Publish the addon to the Workshop and configure the server to load it.
 - **Using the DXRP addon identifier as the s&box package identifier:** they are separate identifiers and can have different values.
 - **Opening the wrong project:** open `game/rp.sbproj` for core DXRP work; open your own `.sbproj` for an external addon.
 - **Publishing generated files:** `.sbox`, `bin`, `obj`, logs, local saves, and secrets do not belong in a package.

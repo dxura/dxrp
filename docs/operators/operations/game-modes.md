@@ -53,7 +53,7 @@ Use **Add Addon** to attach an owned or licensed addon and select its revision. 
 
 ### Delivery
 
-The server mounts an addon’s s&box package if, and only if, the addon has an S&box Identifier, using the revision’s S&box Version when one is pinned. There is nothing to choose per game mode. A package can mount successfully while still providing no active gameplay: content entries must also be selected in the game mode.
+For Workshop addons on s&box 26.12.01 or later, configure the server to load the Workshop item separately; an S&box Identifier is not required. Attaching the DXRP addon does not install its files. Select the content entries in the game mode as well. See [s&box Packages](/docs/developers/publishing/sbox-packages) for server setup and the older package-mounting path.
 
 ### Revisions and following the latest
 
