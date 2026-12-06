@@ -29,7 +29,7 @@
           { "section": "developers/hooks/handlers", "title": "Handlers", "icon": "pi pi-code", "pages": ["commands.md", "server-actions.md"] }
         ]
       },
-      { "section": "developers/systems", "title": "Systems", "icon": "pi pi-cog", "pages": ["config-resolution.md", "permissions.md", "persistence.md", "networking.md", "security.md"] },
+      { "section": "developers/systems", "title": "Systems", "icon": "pi pi-cog", "pages": ["config-resolution.md", "permissions.md", "persistence.md", "networking.md", "security.md", "objectives.md"] },
       { "section": "developers/publishing", "title": "Publishing", "icon": "pi pi-upload", "pages": ["publishing-addons.md", "content-entries.md", "sbox-packages.md", "monetization.md"] }
     ]
   },
