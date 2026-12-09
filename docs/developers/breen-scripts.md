@@ -35,10 +35,31 @@ DXRP's C# tutorials show which game APIs to call. When adapting an example, star
 - **At load time**, Breen rejects some C# syntax, including namespace declarations, `using` aliases and `await` inside `try`/`catch`. A script class also can't derive from a generic type over another script type, such as `BaseSystem<MyConfig>`: see [System entries](/docs/developers/publishing/content-entries#system-entries) for the workaround. For mutable state shared by several scripts, put the fields on an instance and keep a `static readonly` reference to it.
 - **At runtime**, a script can load successfully and still fail when an action calls a member. For example, `foreach` over a dictionary produced a `KeyValuePair` whose `.Value` Breen could not read. If you already know the key, use `dictionary[key]` directly.
 
-Two C# habits from the tutorials fail at runtime in a script:
+Three C# habits from the tutorials fail at runtime in a script:
 
 - **Extension methods from the game.** Breen binds the `player.Method()` form only for s&box's own helpers, such as `IsValid()`. Call DXRP's as static methods: `PlayerExtensions.ChatInfo( player, "Saved" )`, not `player.ChatInfo( "Saved" )`.
+- **`.Current` on a game singleton.** `Governance.Current`, `Chat.Current` and the others are inherited from a generic base that scripts can't reach. Get the component from the scene instead: `player.Scene.Get<Governance>()`.
 - **`Application`.** Scripts can't read it. To skip client-only work on a dedicated server, compare with `Player.Local`, which is null there.
+
+For example, to charge a player's bank and send the town's sales tax to the treasury:
+
+```csharp
+if ( !await player.ChargeHost( price, "Lemonade", true ) )
+{
+    PlayerExtensions.ChatError( player, "Not enough money in your bank." );
+    return;
+}
+
+var town = player.Scene.Get<Governance>();
+if ( Config.Current.Game.GovernanceTaxEnabled && town.IsValid() && !town.IsExemptFromTax( player ) )
+{
+    var tax = (uint)(price * town.TaxRate);
+    if ( tax > 0 )
+    {
+        town.AddToGovernmentBalance( tax );
+    }
+}
+```
 
 For a scripted UI, build the panel in code with `PanelComponent` and put its `.csx.scss` stylesheet beside the script. A listen host is both a server and a player: if you create the panel only when `!Networking.IsHost`, remote clients can see it but the host cannot.
 
@@ -57,6 +78,7 @@ If you're migrating [Store data](/docs/developers/systems/persistence), keep the
 | Works locally but not on the server | Find the mounted version in the server log. Did that version include the script? |
 | `Function ... is unavailable` or `GetMember ... is unavailable` | Check that the named method exists in the shipped script or that Breen exposes the member on the type named in the error. |
 | `Call '...' is unavailable on <Type> for these arguments` | If the method is a DXRP extension method, call it on its static class with the object as first argument. |
+| `GetMember 'Current' is unavailable on <Type>` | Get the singleton from the scene: `Scene.Get<Type>()`. |
 | `Name '...' is unavailable in this script module` | Scripts can't use that type, such as `Application`. Find another member that gives the same answer. |
 | A command runs but no UI appears | Check that the panel is created with a valid scene on the machine displaying it. |
 | One type is declared twice after manual loading | Compare the two paths in the error. Use the same lowercase, project-relative path as the resource loader. |
