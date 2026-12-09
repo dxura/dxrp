@@ -24,7 +24,7 @@
       "Name": "Tips",
       "Type": "System",
       "Description": "Broadcasts a random tip to every player on an interval.",
-      "PrimaryReference": "Dxura.RP.Game.Addons.Example.TipsSystem",
+      "PrimaryReference": "ExampleTipsSystem",
       "SecondaryReference": null,
       "Grouping": null,
       "WorldModelPath": null,

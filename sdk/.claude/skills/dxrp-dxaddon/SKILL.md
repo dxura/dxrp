@@ -56,7 +56,7 @@ Full reference: `developers/creating-addons.md` (use the `dxrp-docs` skill). Wor
 | --- | --- |
 | `Entity` | World prefab path (component derives from `BaseEntity`) |
 | `Equipment` | World prefab; `SecondaryReference` = view-model prefab |
-| `System` | Namespace-qualified type, e.g. `MyOrg.MyAddon.TipsSystem` (derives from `BaseSystem<TConfig>`) |
+| `System` | The script's class name, e.g. `MyAddonTipsSystem` (derives from `BaseSystem`; scripts have no namespace) |
 | `Fixture` | `.prefab` path (component implements `IFixture<TConfig>`) |
 | `App` | The `[PhoneApp( id, ... )]` id, not a path |
 | `Emote` | Animation sequence name |
@@ -74,7 +74,7 @@ Paths are relative to the **published package asset root**: no `Assets/`, no `Co
 
 - Generate fresh GUIDs for `AddonId` (use the portal addon's id once it exists), each content `Id`, and each market/job `Key`. Never reuse or change them: game modes bind to them.
 - `BaseConfig` and `GlobalBaseConfig` are JSON **text** (an escaped string), not nested objects. Keys must match the config class property names.
-- Set `GlobalConfigType` to the full name of the addon-wide config class to have the editor keep `GlobalBaseConfig` in sync with code defaults.
+- Set `GlobalConfigType` to the full name (a script's class name) of the addon-wide config class to have the editor keep `GlobalBaseConfig` in sync with code defaults.
 - Every suggestion's `Content` must be one of this file's contents, of a fitting type; keys must be unique. The portal rejects the revision otherwise.
 - Permissions are the suffix only; the portal prefixes them with the addon identifier (`view_visits` becomes `my-addon.view_visits`). They are not injected in the editor.
 - Keep assets under a folder unique to the addon, e.g. `Assets/addons/myorg/my-addon/`.

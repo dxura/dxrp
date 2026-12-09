@@ -1,0 +1,13 @@
+.example-tab {
+  flex-direction: column;
+  padding: 24px;
+  gap: 16px;
+  color: #888b91;
+  font-size: 16px;
+
+  .title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #F6F9FF;
+  }
+}

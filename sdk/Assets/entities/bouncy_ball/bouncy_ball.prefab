@@ -117,7 +117,7 @@
         "StartAsleep": false
       },
       {
-        "__type": "Dxura.RP.Game.Addons.Example.BouncyBallEntity",
+        "__type": "ExampleBouncyBall",
         "__guid": "be3ec02b-a5c9-4273-8bc0-194de39c3d3e",
         "__enabled": true,
         "Flags": 0,

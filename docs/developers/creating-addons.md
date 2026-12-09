@@ -165,7 +165,7 @@ You can also edit the tabs by hand. For a prefab-backed feature, a content entry
 | --- | --- | --- |
 | Spawnable world object | `Entity` | `entities/city-sign/city-sign.prefab` |
 | Equippable item | `Equipment` | `equipment/radio/w_radio.prefab` |
-| Background/configurable system | `System` | Namespace-qualified component type |
+| Background/configurable system | `System` | Component type name, e.g. `CityJobsPayroll` |
 | Persistent placed object | `Fixture` | A `.prefab` path |
 | Phone app | `App` | The `[PhoneApp]` id, e.g. `city-jobs` |
 | Emote | `Emote` | Animation sequence, e.g. `emote_wave` |

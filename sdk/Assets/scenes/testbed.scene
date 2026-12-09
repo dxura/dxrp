@@ -755,7 +755,7 @@
               },
               "Scale": 0.14,
               "TextScope": {
-                "Text": "The pads ahead each show one example from Code/Example.\nKarts to the east, printers to the west, sports south, playground north.",
+                "Text": "The pads ahead each show one example from Assets/scripts.\nKarts to the east, printers to the west, sports south, playground north.",
                 "TextColor": "0.84706,0.84706,0.84706,1",
                 "FontName": "Poppins",
                 "FontSize": 64,
@@ -1044,7 +1044,7 @@
                   },
                   "Scale": 0.09,
                   "TextScope": {
-                    "Text": "Greets you in chat when you join.\nAlways on, no content entry.\nWelcomeService.cs",
+                    "Text": "Greets you in chat when you join.\nAlways on, no content entry.\nExampleWelcomeService.csx",
                     "TextColor": "1,1,1,1",
                     "FontName": "Poppins",
                     "FontSize": 64,
@@ -1335,7 +1335,7 @@
                   },
                   "Scale": 0.09,
                   "TextScope": {
-                    "Text": "Open chat and type /visits.\nThe count is kept in the Store.\nVisitsCommand.cs",
+                    "Text": "Open chat and type /visits.\nThe count is kept in the Store.\nExampleVisitsCommand.csx",
                     "TextColor": "1,1,1,1",
                     "FontName": "Poppins",
                     "FontSize": 64,
@@ -1626,7 +1626,7 @@
                   },
                   "Scale": 0.09,
                   "TextScope": {
-                    "Text": "Hold Tab, open the Example page.\nExampleTabProvider.cs",
+                    "Text": "Hold Tab, open the Example page.\nUI/ExampleTab.csx",
                     "TextColor": "1,1,1,1",
                     "FontName": "Poppins",
                     "FontSize": 64,
@@ -1917,7 +1917,7 @@
                   },
                   "Scale": 0.09,
                   "TextScope": {
-                    "Text": "Open your phone, tap Coin Flip.\nCoinFlipApp.razor",
+                    "Text": "Open your phone, tap Coin Flip.\nUI/ExampleCoinFlipApp.csx",
                     "TextColor": "1,1,1,1",
                     "FontName": "Poppins",
                     "FontSize": 64,
@@ -2208,7 +2208,7 @@
                   },
                   "Scale": 0.09,
                   "TextScope": {
-                    "Text": "Posts a tip to chat every minute.\nEdit Tips in example.dxaddon.\nTipsSystem.cs",
+                    "Text": "Posts a tip to chat every minute.\nEdit Tips in example.dxaddon.\nExampleTipsSystem.csx",
                     "TextColor": "1,1,1,1",
                     "FontName": "Poppins",
                     "FontSize": 64,
@@ -2499,7 +2499,7 @@
                   },
                   "Scale": 0.09,
                   "TextScope": {
-                    "Text": "Walk into a ball to bounce it.\nBouncyBallEntity.cs",
+                    "Text": "Walk into a ball to bounce it.\nExampleBouncyBall.csx",
                     "TextColor": "1,1,1,1",
                     "FontName": "Poppins",
                     "FontSize": 64,

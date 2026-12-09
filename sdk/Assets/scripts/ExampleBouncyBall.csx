@@ -1,12 +1,13 @@
-namespace Dxura.RP.Game.Addons.Example;
+using Dxura.RP.Game;
 
 /// <summary>
 /// Entity content: a ball that bounces up when a player walks into it. The local player that touches it takes
-/// ownership and simulates it; the network distributes the result.
+/// ownership and simulates it; the network distributes the result. entities/bouncy_ball/bouncy_ball.prefab
+/// finds this component by its class name: rename one, rename the other.
 /// </summary>
 [Title( "Bouncy Ball" )]
 [Category( "Entities" )]
-public sealed class BouncyBallEntity : BaseEntity, Component.ITriggerListener
+public sealed class ExampleBouncyBall : BaseEntity, Component.ITriggerListener
 {
 	[Property] [Range( 100f, 1500f )]
 	public float BounceForce { get; set; } = 500f;
@@ -16,9 +17,9 @@ public sealed class BouncyBallEntity : BaseEntity, Component.ITriggerListener
 
 	private TimeSince _lastBounce = 10f;
 
-	void ITriggerListener.OnTriggerEnter( Collider other )
+	public void OnTriggerEnter( Collider other )
 	{
-		if ( Application.IsHeadless || _lastBounce < Cooldown || !other.Tags.Has( Constants.PlayerTag ) )
+		if ( _lastBounce < Cooldown || !other.Tags.Has( Constants.PlayerTag ) )
 		{
 			return;
 		}

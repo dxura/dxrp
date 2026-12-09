@@ -24,7 +24,7 @@ Mounting the addon’s s&box package makes code and assets available. It does no
 | --- | --- | --- |
 | `Entity` | A placeable/spawnable world object derived from `BaseEntity` | World prefab |
 | `Equipment` | An item players can equip, deploy, drop, or receive in a loadout | Equipment world prefab |
-| `System` | A configurable addon component attached when content is enabled | Namespace-qualified component type |
+| `System` | A configurable addon component attached when content is enabled | Component type name |
 | `Fixture` | A persistent prefab placed and managed with the placement tool | Fixture prefab |
 | `App` | A phone app: a `PhoneApp` subclass with `[PhoneApp( id, ... )]` | The app's id |
 | `Emote` | An emote animation players can play; unlocked by Emote items that grant it | Animation sequence name |
@@ -70,7 +70,7 @@ Use the path as it exists inside the published s&box package. The easiest way to
 
 ## System entries
 
-System entries require a namespace-qualified component type such as `MyAddon.Systems.EconomySystem`. A content-managed system is created when its entry is enabled and the package is mounted, and removed when it is disabled.
+System entries reference the component by its type's full name. A [Breen script](/docs/developers/breen-scripts) can't declare a namespace, so that is the class name alone, such as `EconomySystem`: give it a prefix unique to your addon. Code compiled into the game uses the namespace-qualified name, such as `MyAddon.Systems.EconomySystem`. A content-managed system is created when its entry is enabled and the package is mounted, and removed when it is disabled.
 
 Derive from `BaseSystem<TConfig>` to receive merged content config:
 
@@ -79,6 +79,21 @@ public sealed class EconomySystem : BaseSystem<EconomyConfig>
 {
     protected override void OnConfigChanged()
     {
+        Log.Info( $"Economy multiplier: {Config.Multiplier}" );
+    }
+}
+```
+
+A Breen script can't derive from `BaseSystem<TConfig>` when `TConfig` is declared in a script. Derive from `BaseSystem` and read the config when the system is configured:
+
+```csharp
+public sealed class MyAddonEconomySystem : BaseSystem
+{
+    public MyAddonEconomyConfig Config { get; private set; } = new MyAddonEconomyConfig();
+
+    protected override void OnSystemConfigured()
+    {
+        Config = Context.GetConfig<MyAddonEconomyConfig>();
         Log.Info( $"Economy multiplier: {Config.Multiplier}" );
     }
 }
@@ -107,7 +122,7 @@ See the [Fixture](/docs/developers/tutorials/fixture) tutorial for the component
 | **Name** | Human-readable name; keep it recognisable across revisions |
 | **Description** | Explain what an operator gets and any dependencies |
 | **Type** | `Entity`, `Equipment`, `System`, `Fixture`, `App`, `Emote`, or `Vehicle`; do not change this casually |
-| **Primary Reference** | Prefab path or namespace-qualified system component type |
+| **Primary Reference** | Prefab path or system component type name |
 | **Secondary Reference** | Optional equipment view-model prefab |
 | **Grouping** | Optional category used by consuming UIs |
 | **Icon Path** | Optional menu icon path |

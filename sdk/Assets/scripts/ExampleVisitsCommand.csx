@@ -1,12 +1,11 @@
+using Dxura.RP.Game;
 using System.Threading.Tasks;
-
-namespace Dxura.RP.Game.Addons.Example;
 
 /// <summary>
 /// /visits: a host-handled chat command that keeps a per-player counter in the Store.
 /// Found through TypeLibrary, so there's nothing to register.
 /// </summary>
-public sealed class VisitsCommand : ICommand
+public sealed class ExampleVisitsCommand : ICommand
 {
 	// Prefix Store keys with the addon identifier so they can't collide with another addon's
 	private const string Prefix = "example:visits:";
@@ -25,24 +24,25 @@ public sealed class VisitsCommand : ICommand
 		return true;
 	}
 
-	private static async Task Increment( Player caller )
+	private async Task Increment( Player caller )
 	{
+		// The value is plain text: a count needs no JSON
 		var key = Prefix + caller.SteamId;
-		var data = await ServerApiClient.GetStoreJson<VisitData>( key ) ?? new VisitData();
+		var stored = await ServerApiClient.GetStore( key );
 
-		data.Count++;
-		await ServerApiClient.SetStoreJson( key, data );
+		var count = 0;
+		if ( stored != null )
+		{
+			int.TryParse( stored, out count );
+		}
 
-		// Backend calls can resume off the game thread, and the player may have left meanwhile
-		await GameTask.MainThread();
+		count++;
+		await ServerApiClient.SetStore( key, count.ToString() );
+
+		// The player may have left while the backend answered
 		if ( caller.IsValid() )
 		{
-			caller.SendMessage( $"Visit count: {data.Count}" );
+			PlayerExtensions.ChatInfo( caller, $"Visit count: {count}" );
 		}
-	}
-
-	public sealed class VisitData
-	{
-		public int Count { get; set; }
 	}
 }
