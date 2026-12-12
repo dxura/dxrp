@@ -137,7 +137,8 @@ The built-in IDs are:
 | `faction` | Faction |
 | `credits` | Credits (footer) |
 | `discord` | Discord action (footer) |
-| `support` | Support action (footer) |
+| `store` | Store (footer, only when the network sells something) |
+| `support` | Support action (footer, hidden while `store` shows) |
 
 To replace an entry, remove it and register a new definition with the same ID:
 
