@@ -147,6 +147,7 @@ Choose the smallest feature path that matches the addon:
 - [Service](/docs/developers/tutorials/service) for a persistent scene service;
 - [Command](/docs/developers/tutorials/command) for a discoverable chat command;
 - [Tab Menu](/docs/developers/tutorials/tab-menu) for an in-game page or action;
+- [Context Menu](/docs/developers/tutorials/context-menu) for right click actions on things in the world;
 - [Configuration](/docs/developers/systems/config-resolution) for operator-tunable values;
 - [Permissions](/docs/developers/systems/permissions) for staff or player access; and
 - [Persistence](/docs/developers/systems/persistence) for data that survives restarts.
