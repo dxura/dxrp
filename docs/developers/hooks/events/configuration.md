@@ -16,7 +16,7 @@ public interface IConfigEvents : ISceneEvent<IConfigEvents>
 
 ## `OnConfigOverride`
 
-`OnConfigOverride()` fires for everyone whenever the server's configuration override JSON changes. Use it to refresh client and host behavior that reads the current override.
+`OnConfigOverride()` fires for everyone whenever the server's effective configuration changes: from the dashboard, the game mode, or an addon's [runtime config](/docs/developers/systems/runtime-config). Use it to refresh client and host behavior that reads the current override.
 
 The [Servers](/docs/operators/operations/servers) reference explains where operators change the server override. [Configuration](/docs/developers/systems/config-resolution) explains how addon and content configuration layers resolve.
 

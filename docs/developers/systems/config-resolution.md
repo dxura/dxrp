@@ -12,8 +12,10 @@ Do not confuse addon configuration with the server's global game configuration:
 
 | System | Read it with | Changes when |
 | --- | --- | --- |
-| Server configuration | `Config.Current.Game` | An operator edits the server override |
+| Server configuration | `Config.Current.Game` | An operator edits the server override or game mode config, or an addon uses [runtime config](/docs/developers/systems/runtime-config) |
 | Addon/content configuration | `Config.Current.Addon<T>()`, `Content<T>()`, or `BaseEntity.GetConfig<T>()` | The active game mode or its addon mapping changes |
+
+To change a server setting from an addon, use [Runtime Config](/docs/developers/systems/runtime-config), not `Config.Current.Game`.
 
 `IConfigEvents.OnConfigOverride()` is about the first system. `IGameEvents.OnGameModeUpdated()` is the event to watch when cached addon state depends on the second. It fires at startup, on every game mode save, and on clients when the host's synced game mode arrives, so rebuild cached state from the current game mode rather than applying a diff. An addon added to a running game mode mounts after that event, so also read the current config in `OnStart`. See [Lifecycle](/docs/developers/hooks/events/lifecycle).
 
