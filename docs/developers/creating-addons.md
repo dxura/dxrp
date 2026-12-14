@@ -93,7 +93,7 @@ Describe the addon in a **DXRP Addon** resource (`.dxaddon`, class `Dxura.RP.Gam
 | `Name`, `Description` | Shown when injected locally |
 | `InjectInEditor` | Turn off to stop the editor injecting it, e.g. to test the published revision instead |
 | `GlobalBaseConfig` | The revision's global base config, as JSON text |
-| `Contents` | Content entries, the same `CreateAddonContentDto` the portal saves: `Id`, `Type` (Entity, Equipment, System, Fixture, App, Emote, Vehicle), `Name`, `Description`, `PrimaryReference`, `SecondaryReference`, `Grouping`, `IconPath`, `WorldModelPath`, `WorldModelScale`, `BaseConfig` (JSON text) |
+| `Contents` | Content entries, the same `CreateAddonContentDto` the portal saves: `Id`, `Type` (Entity, Equipment, System, Fixture, App, Emote, Vehicle, Skin), `Name`, `Description`, `PrimaryReference`, `SecondaryReference`, `Grouping`, `IconPath`, `WorldModelPath`, `WorldModelScale`, `BaseConfig` (JSON text) |
 | `Permissions` | `Identifier` (the suffix only), `Name`, `Description`, `Category` |
 | `Suggestions.Jobs` | Suggested jobs: `Key`, `Name`, `Description`, `Color` (packed `0xRRGGBB`), `Model`, `Clothes`, `JobTags`, `Salary`, `Health`, `MaxCount`, `Selectable`, `Demotable`, `VoteRequired`, `IncludeDefaultEquipment`, `Equipment` (ids of Equipment content entries) |
 | `Suggestions.Content` | Suggested game-mode overrides per content, the same ones an owner sets when mapping it: `Content` (content id) and `ConfigOverride` for any content; `NameOverride`, `DescriptionOverride`, `Limit` for entities and equipment; `HealthEnabled`, `HealthAmount`, `DestroyOnDisconnect`, `DestroyOnJobChange`, `AllowOwnershipTransfer` for entities; `Price`, `InstalledByDefault` for apps. Fields that don't fit the content's type are ignored |
@@ -170,6 +170,7 @@ You can also edit the tabs by hand. For a prefab-backed feature, a content entry
 | Persistent placed object | `Fixture` | A `.prefab` path |
 | Phone app | `App` | The `[PhoneApp]` id, e.g. `city-jobs` |
 | Emote | `Emote` | Animation sequence, e.g. `emote_wave` |
+| Equipment skin | `Skin` | Material, e.g. `skins/neon/skin_neon.vmat` |
 
 The content entry does not load the package and does not grant an item automatically. It gives a game-mode owner a stable capability to select, configure, and map.
 

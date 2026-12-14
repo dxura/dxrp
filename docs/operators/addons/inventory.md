@@ -17,6 +17,7 @@ Select **Create New Item** and configure the name, description, type, rarity, st
 | Item type | Grants |
 | --- | --- |
 | Emote | An **Emote** content |
+| Skin | A **Skin** content, put on equipment from the inventory |
 | Vehicle | A **Vehicle** content |
 | Consumable | An **Entity** content, spawned when the item is used |
 | Anything else | An optional plain identifier, e.g. a title's text |

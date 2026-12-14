@@ -29,6 +29,7 @@ Mounting the addon’s s&box package makes code and assets available. It does no
 | `App` | A phone app: a `PhoneApp` subclass with `[PhoneApp( id, ... )]` | The app's id |
 | `Emote` | An emote animation players can play; unlocked by Emote items that grant it | Animation sequence name |
 | `Vehicle` | Reserved; not used by the game yet | Vehicle prefab |
+| `Skin` | A material players put on equipment; unlocked by Skin items that grant it | Material (`.vmat`) |
 
 Equipment can use a secondary reference for its first-person view-model prefab. Systems use a C# type name instead of a prefab path. Fixtures require a `.prefab` primary reference.
 
@@ -39,6 +40,20 @@ An emote's base config holds its playback settings, which game modes can overrid
 ```json
 { "Repeat": false, "Duration": 3, "HoldLastFrame": false, "CancelOnMove": true }
 ```
+
+A skin's base config says where it goes. Game modes can override any of it, for example to swap the material or narrow the equipment:
+
+```json
+{ "Equipment": [], "ExcludeEquipment": [], "Material": null, "Slots": [], "PerEquipment": {} }
+```
+
+- `Equipment`: the equipment it applies to, by addon content id. Empty means every equipment.
+- `ExcludeEquipment`: equipment it never applies to, by addon content id.
+- `Material`: a material path that replaces the primary reference.
+- `Slots`: the equipment's own materials to replace, by file name without extension. Empty replaces all of them; list slots to keep scopes or glass untouched.
+- `PerEquipment`: a material per equipment addon content id, for textures made for one model's UVs.
+
+Players choose a skin per equipment from the inventory (**Apply to**). The choice is saved on their machine, checked by the host against their inventory on join, and shown on the world model, view model and dropped weapon. See the [Skin tutorial](/docs/developers/tutorials/skin).
 
 ## Stable IDs and references
 
@@ -121,8 +136,8 @@ See the [Fixture](/docs/developers/tutorials/fixture) tutorial for the component
 | --- | --- |
 | **Name** | Human-readable name; keep it recognisable across revisions |
 | **Description** | Explain what an operator gets and any dependencies |
-| **Type** | `Entity`, `Equipment`, `System`, `Fixture`, `App`, `Emote`, or `Vehicle`; do not change this casually |
-| **Primary Reference** | Prefab path or system component type name |
+| **Type** | `Entity`, `Equipment`, `System`, `Fixture`, `App`, `Emote`, `Vehicle`, or `Skin`; do not change this casually |
+| **Primary Reference** | Prefab path, system component type name, or a skin's material path |
 | **Secondary Reference** | Optional equipment view-model prefab |
 | **Grouping** | Optional category used by consuming UIs |
 | **Icon Path** | Optional menu icon path |
