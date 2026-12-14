@@ -6,8 +6,6 @@ order: 9
 
 A skin is a material that players put on their equipment. It goes on the world model, the first-person view model and the weapon when it's dropped. This tutorial makes a "Neon" skin, ships it in an addon and sells it as a store item.
 
-The official skins addon (`addons/official/skins.dxaddon`, with materials under `addons/official/skins/`) is a complete example.
-
 ## 1. Make the material
 
 Create a material in your addon's s&box package, for example `skins/neon/skin_neon.vmat`. It has to be in the package, like a prefab, or players' games can't load it. Its file name matters for testing: `/skin` finds a skin by its material's file name, without the `skin_` prefix, so `skin_neon.vmat` is typed as `/skin neon`.
